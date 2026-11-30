@@ -1,176 +1,143 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ই-পেপার আর্কাইভ - সাহিত্য বাতায়ন</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;900&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Noto Sans Bengali',sans-serif;background:#f4f7f5;padding:20px}
-header{background:#fff;padding:15px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:30px}
-.header-in{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.logo{font-size:26px;font-weight:900;color:#c0392b;text-decoration:none}
-.logo small{display:block;font-size:11px;color:#7f8c8d}
-.nav a{color:#1f3a5f;text-decoration:none;font-weight:600;margin-left:18px;font-size:15px}
-.wrap{max-width:900px;margin:0 auto}
-h1{text-align:center;color:#1f3a5f;margin-bottom:30px;font-size:28px}
-.issue{background:#fff;padding:25px;margin-bottom:20px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.08);border-left:5px solid #c0392b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.issue h3{color:#1f3a5f;margin-bottom:5px;font-size:18px}
-.issue p{color:#7f8c8d;font-size:14px}
-.read{background:#f85c2c;color:#fff;padding:12px 25px;text-decoration:none;border-radius:6px;font-weight:700}
-.read:hover{background:#c0392b}
-.pdf{background:#1f3a5f;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;font-weight:700}
-.pdf:hover{background:#142a47}
-.back{text-align:center;margin-top:40px}
-.back a{color:#1f3a5f;text-decoration:none;font-weight:600}
-footer{background:#1f3a5f;color:#bdc3c7;text-align:center;padding:25px 20px;margin-top:40px;font-size:14px}
-footer b{color:#fff}
-.issue.latest{border-left-color:#147a3d;position:relative}
-.issue.latest::before{content:'নতুন';position:absolute;top:-10px;right:15px;background:#147a3d;color:#fff;padding:3px 12px;border-radius:4px;font-size:12px;font-weight:700}
-#reader4{display:none;background:#fff;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.08);padding:15px;margin-bottom:20px}
-#reader4 .rhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
-#reader4 .rhead b{color:#1f3a5f}
-#reader4 .rhead a{color:#c0392b;font-weight:700;text-decoration:none}
-#reader4 iframe{width:100%;height:75vh;border:0;border-radius:8px;background:#eee}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ই-পেপার আর্কাইভ - সাহিত্য বাতায়ন</title>
+    <style>
+        body { font-family: 'Noto Serif Bengali', sans-serif; background: #f4f4f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #1f3a6b; border-bottom: 3px solid #c0392b; padding-bottom: 10px; }
+        .nav { text-align: center; margin-bottom: 30px; }
+        .nav a { margin: 0 10px; text-decoration: none; color: #1f3a6b; font-weight: bold; font-size: 0.95em; }
+        .nav a:hover { color: #c0392b; }
+        .issue-card { background: #fafafa; border: 1px solid #eee; border-left: 5px solid #c0392b; margin-bottom: 20px; padding: 20px; border-radius: 8px; transition: 0.3s; }
+        .issue-card:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.1); transform: translateY(-2px); }
+        .issue-card.new-release { border-left: 5px solid #1e7b4a; background: #f9fff9; }
+        .issue-date { font-size: 0.9em; color: #666; margin-bottom: 5px; }
+        .issue-title { font-size: 1.4em; font-weight: bold; color: #1f3a6b; margin-bottom: 10px; }
+        .issue-desc { font-size: 1em; color: #555; margin-bottom: 15px; line-height: 1.6; }
+        .issue-links a { display: inline-block; padding: 8px 15px; margin-right: 10px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 0.9em; transition: 0.2s; }
+        .btn-read { background: #1e7b4a; color: #fff; }
+        .btn-read:hover { background: #155d37; }
+        .btn-download { background: #c0392b; color: #fff; }
+        .btn-download:hover { background: #962d22; }
+        .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; color: #777; font-size: 0.9em; }
+        .footer a { color: #1f3a6b; text-decoration: none; font-weight: bold; }
+    </style>
 </head>
 <body>
-<header><div class="header-in">
-<a class="logo" href="index.html">সাহিত্য বাতায়ন<small>A LITERARY PORTAL</small></a>
-<div class="nav">
-<a href="index.html">🏠 প্রচ্ছদ</a>
-<a href="epaper-archive.html">📰 ই-পেপার</a>
-<a href="epaper-download.html">📥 ডাউনলোড</a>
-<a href="ebook-shop.html">📚 ই-বুক শপ</a>
-</div>
-</div></header>
+    <div class="container">
+        <h1>📰 ই-পেপার আর্কাইভ</h1>
+        <div class="nav">
+            <a href="index.html">🏠 প্রচ্ছদ</a>
+            <a href="epaper-archive.html">📰 ই-পেপার</a>
+            <a href="epaper-download.html">📥 ডাউনলোড</a>
+            <a href="ebook-shop.html">📚 ই-বুক শপ</a>
+        </div>
 
-<div class="wrap">
-<h1>📰 ই-পেপার আর্কাইভ</h1>
+        <!-- নতুন সংখ্যা ১১: নারীদের কথা বিশেষ সংখ্যা -->
+        <div class="issue-card new-release">
+            <div class="issue-date">📅 সংখ্যা ১১ - নারীদের কথা বিশেষ সংখ্যা | ১ ডিসেম্বর ২০২৬</div>
+            <div class="issue-title">নারীদের কথা বিশেষ সংখ্যা</div>
+            <div class="issue-desc">নারীদের জীবন, অনুভব, অধিকার ও কলমের বিশেষ সংকলন | কবিতা, গল্প, প্রবন্ধ ও ছবির সমন্বয়ে একটি অনন্য সংখ্যা।</div>
+            <div class="issue-links">
+                <a href="epaper-issue-11.html" class="btn-read">📖 এখনই পড়ুন</a>
+                <a href="epaper-11.pdf" class="btn-download">⬇ PDF ডাউনলোড</a>
+            </div>
+        </div>
 
-<!-- ✅ সংখ্যা ৮ - উদীয়মান কলম-৬'  (সবচেয়ে নতুন) -->
-<div class="issue latest">
-  <div>
-    <h3>📅 সংখ্যা ৮ - উদীয়মান কলম-৬'  |৭ নভেম্বর ২০২৬</h3>
-    <p>হেমন্তের বিশেষ সংখ্যা | কবিতা, গল্প ও প্রবন্ধের সংকলন</p>
-  </div>
-  <div>
-    <a href="epaper-issue-08.html" target="_blank" class="read">📖 এখনই পড়ুন</a>
-    <a href="epaper-08.pdf" class="pdf" download>⬇ PDF ডাউনলোড</a>
-  </div>
-</div>
+        <!-- সংখ্যা ৮ -->
+        <div class="issue-card">
+            <div class="issue-date">📅 সংখ্যা ৮ - উদীয়মান কলম-৬ | ৭ নভেম্বর ২০২৬</div>
+            <div class="issue-title">হেমন্তের বিশেষ সংখ্যা</div>
+            <div class="issue-desc">কবিতা, গল্প ও প্রবন্ধের সংকলন</div>
+            <div class="issue-links">
+                <a href="epaper-issue-08.html" class="btn-read">📖 এখনই পড়ুন</a>
+                <a href="epaper-08.pdf" class="btn-download">⬇ PDF ডাউনলোড</a>
+            </div>
+        </div>
 
-<!-- সংখ্যা ৭ - হেমন্ত সংখ্যা -->
-<div class="issue">
-  <div>
-    <h3>📅 সংখ্যা ৭ - হেমন্ত সংখ্যা |৬ নভেম্বর ২০২৬</h3>
-    <p>হেমন্তের বিশেষ সংখ্যা | কবিতা, গল্প ও প্রবন্ধের সংকলন</p>
-  </div>
-  <div>
-    <a href="epaper-issue-07.html" target="_blank" class="read">📖 এখনই পড়ুন</a>
-    <a href="epaper-07.pdf" class="pdf" download>⬇ PDF ডাউনলোড</a>
-  </div>
-</div>
+        <!-- সংখ্যা ৭ -->
+        <div class="issue-card">
+            <div class="issue-date">📅 সংখ্যা ৭ - হেমন্ত সংখ্যা | ৬ নভেম্বর ২০২৬</div>
+            <div class="issue-title">হেমন্তের বিশেষ সংখ্যা</div>
+            <div class="issue-desc">কবিতা, গল্প ও প্রবন্ধের সংকলন</div>
+            <div class="issue-links">
+                <a href="epaper-issue-07.html" class="btn-read">📖 এখনই পড়ুন</a>
+                <a href="epaper-07.pdf" class="btn-download">⬇ PDF ডাউনলোড</a>
+            </div>
+        </div>
 
-<!-- সংখ্যা ৬ - বিশেষ সংখ্যা -->
-<div class="issue">
-  <div>
-    <h3>📅 সংখ্যা ৬ - বিশেষ সংখ্যা | ২০২৬</h3>
-    <p>সাম্প্রতিক প্রকাশনা | সম্পূর্ণ সংখ্যাটি ফ্লিপবুকে পড়ুন অথবা PDF ডাউনলোড করুন</p>
-  </div>
-  <div>
-    <a href="epaper-issue-06.html" target="_blank" class="read">📖 এখনই পড়ুন</a>
-    <a href="epaper-06.pdf" class="pdf" download>⬇ PDF ডাউনলোড</a>
-  </div>
-</div>
+        <!-- সংখ্যা ৬ -->
+        <div class="issue-card">
+            <div class="issue-date">📅 সংখ্যা ৬</div>
+            <div class="issue-title">সাম্প্রতিক প্রকাশনা</div>
+            <div class="issue-desc">সম্পূর্ণ সংখ্যাটি ফ্লিপবুকে পড়ুন অথবা PDF ডাউনলোড করুন</div>
+            <div class="issue-links">
+                <a href="epaper-issue-06.html" class="btn-read">📖 এখনই পড়ুন</a>
+                <a href="epaper-06.pdf" class="btn-download">⬇ PDF ডাউনলোড</a>
+            </div>
+        </div>
 
-<!-- সংখ্যা ৫ - শরৎ ও প্রকৃতি বিশেষ সংখ্যা -->
-<div class="issue">
-  <div>
-    <h3>📅 সংখ্যা ৫ - শরৎ ও প্রকৃতি বিশেষ সংখ্যা | অক্টোবর ২০২৬</h3>
-    <p>২৪টি কবিতা ও গল্পের বিশেষ সংকলন | শরৎ, কাশফুল, প্রেম ও প্রকৃতি</p>
-  </div>
-  <div>
-    <a href="epaper-issue-05.html" target="_blank" class="read">📖 এখনই পড়ুন</a>
-    <a href="epaper-05.pdf" class="pdf" download>⬇ PDF ডাউনলোড</a>
-  </div>
-</div>
+        <!-- সংখ্যা ৫ -->
+        <div class="issue-card">
+            <div class="issue-date">📅 সংখ্যা ৫ - শরৎ ও প্রকৃতি | অক্টোবর</div>
+            <div class="issue-title">শরৎ ও প্রকৃতি</div>
+            <div class="issue-desc">২৪টি কবিতা ও গল্পের বিশেষ সংকলন | শরৎ, কাশফুল, প্রেম ও প্রকৃতি</div>
+            <div class="issue-links">
+                <a href="epaper-issue-05.html" class="btn-read">📖 এখনই পড়ুন</a>
+                <a href="epaper-05.pdf" class="btn-download">⬇ PDF ডাউনলোড</a>
+            </div>
+        </div>
 
-<!-- সংখ্যা ৪ - তরুণ উদীয়মান কলম-২ -->
-<div class="issue">
-  <div>
-    <h3>📅 সংখ্যা ৪ - তরুণ উদীয়মান কলম-২ | অক্টোবর ২০২৬</h3>
-    <p>তরুণ উদীয়মান কলমের দ্বিতীয় পর্ব | সম্পূর্ণ সংখ্যাটি ফ্লিপবুকে পড়ুন — পাতা উল্টে, ডিজাইনসহ</p>
-  </div>
-  <div>
-    <a href="https://heyzine.com/flip-book/1f939073cf.html" target="_blank" class="read">📖 এখনই পড়ুন</a>
-    <a href="#" onclick="toggleReader();return false" class="pdf">📰 এখানেই পড়ুন</a>
-    <a href="epapar-04.pdf" class="pdf" download>⬇ PDF</a>
-  </div>
-</div>
+        <!-- সংখ্যা ৪ -->
+        <div class="issue-card">
+            <div class="issue-date">📅 সংখ্যা ৪ - তরুণ উদীয়মান কলম-২</div>
+            <div class="issue-title">তরুণ উদীয়মান কলম-২</div>
+            <div class="issue-desc">তরুণ উদীয়মান কলমের দ্বিতীয় পর্ব | সম্পূর্ণ সংখ্যাটি ফ্লিপবুকে পড়ুন — পাতা উল্টে, ডিজাইনসহ</div>
+            <div class="issue-links">
+                <a href="https://heyzine.com/flip-book/1f939073cf.html" class="btn-read">📖 এখনই পড়ুন</a>
+                <a href="epapar-04.pdf" class="btn-download">⬇ PDF</a>
+            </div>
+        </div>
 
-<!-- ফ্লিপবুক রিডার -->
-<div id="reader4">
-  <div class="rhead">
-    <b>📰 সংখ্যা ৪ — তরুণ উদীয়মান কলম-২</b>
-    <a href="https://heyzine.com/flip-book/1f939073cf.html" target="_blank">নতুন উইন্ডোতে খুলুন ↗</a>
-  </div>
-  <iframe id="frame4" data-src="https://heyzine.com/flip-book/1f939073cf.html" title="সংখ্যা ৪ ফ্লিপবুক" allowfullscreen></iframe>
-</div>
+        <!-- সংখ্যা ৩ -->
+        <div class="issue-card">
+            <div class="issue-date">📅 সংখ্যা ৩ - তরুণ উদীয়মান কলম</div>
+            <div class="issue-title">তরুণ উদীয়মান কলম</div>
+            <div class="issue-desc">কোন সে মোহমায়া?, ডেঙ্গু মশার সভা, বৃষ্টির শরৎ, কৃষকের ছেলে আমি সহ তরুণ কলমদের লেখা | ফ্লিপবুক + PDF</div>
+            <div class="issue-links">
+                <a href="https://heyzine.com/flip-book/2ae9150ac1.html" class="btn-read">📖 এখনই পড়ুন</a>
+                <a href="2ae9150ac1.pdf" class="btn-download">⬇ PDF</a>
+            </div>
+        </div>
 
-<!-- সংখ্যা ৩ - তরুণ উদীয়মান কলম-১ -->
-<div class="issue">
-  <div>
-    <h3>📅 সংখ্যা ৩ - তরুণ উদীয়মান কলম-১ | ০৯ অক্টোবর ২০২৬</h3>
-    <p>কোন সে মোহমায়া?, ডেঙ্গু মশার সভা, বৃষ্টির শরৎ, কৃষকের ছেলে আমি সহ তরুণ কলমদের লেখা | ফ্লিপবুক + PDF</p>
-  </div>
-  <div>
-    <a href="https://heyzine.com/flip-book/2ae9150ac1.html" target="_blank" class="read">📖 এখনই পড়ুন</a>
-    <a href="2ae9150ac1.pdf" class="pdf" download>⬇ PDF</a>
-  </div>
-</div>
+        <!-- সংখ্যা ২ -->
+        <div class="issue-card">
+            <div class="issue-date">📅 সংখ্যা ২ - শরৎ</div>
+            <div class="issue-title">শরৎ</div>
+            <div class="issue-desc">১৯টি কবিতা ও গল্পের বিশেষ সংকলন | শরৎ, কাশফুল, প্রেম ও প্রকৃতি</div>
+            <div class="issue-links">
+                <a href="epaper-issue-02.html" class="btn-read">📖 এখনই পড়ুন</a>
+            </div>
+        </div>
 
-<!-- শরৎ সংখ্যা ২০২৬ -->
-<div class="issue">
-  <div>
-    <h3>📅 শরৎ সংখ্যা - অক্টোবর ২০২৬</h3>
-    <p>১৯টি কবিতা ও গল্পের বিশেষ সংকলন | শরৎ, কাশফুল, প্রেম ও প্রকৃতি</p>
-  </div>
-  <a href="epaper-issue-02.html" class="read">📖 এখনই পড়ুন</a>
-</div>
+        <!-- সংখ্যা ১ -->
+        <div class="issue-card">
+            <div class="issue-date">📅 সংখ্যা ১ - প্রথম সংস্করণ | সেপ্টেম্বর</div>
+            <div class="issue-title">প্রথম সংস্করণ</div>
+            <div class="issue-desc">গল্প: একটুখানি মায়া, প্রতিশোধ | কবিতা: ফিরে যেতে চাই, ব্যক্তিগত আকাশ, সময়ের ভিতর</div>
+            <div class="issue-links">
+                <a href="epaper-issue-01.html" class="btn-read">📖 এখনই পড়ুন</a>
+            </div>
+        </div>
 
-<!-- প্রথম সংস্করণ - সেপ্টেম্বর ২০২৬ -->
-<div class="issue">
-  <div>
-    <h3>📅 প্রথম সংস্করণ - সেপ্টেম্বর ২০২৬</h3>
-    <p>গল্প: একটুখানি মায়া, প্রতিশোধ | কবিতা: ফিরে যেতে চাই, ব্যক্তিগত আকাশ, সময়ের ভিতর</p>
-  </div>
-  <a href="epaper-issue-01.html" class="read">📖 এখনই পড়ুন</a>
-</div>
-
-<div class="back">
-  <a href="index.html">← মূল সাইটে ফিরে যান</a>
-</div>
-</div>
-
-<footer>
-<p><b>© ২০২৬ সাহিত্য বাতায়ন</b> — সর্বস্বত্ব সংরক্ষিত</p>
-<p>📞 ০১৫৭৭৪৩৯২৫৭ | 📧 sahityabatayan@gmail.com</p>
-</footer>
-
-<script>
-function toggleReader(){
-  var box=document.getElementById('reader4');
-  var fr=document.getElementById('frame4');
-  if(box.style.display==='none'||box.style.display===''){
-    if(!fr.getAttribute('src')) fr.setAttribute('src', fr.getAttribute('data-src'));
-    box.style.display='block';
-    box.scrollIntoView({behavior:'smooth',block:'start'});
-  }else{
-    box.style.display='none';
-  }
-}
-</script>
+        <div class="footer">
+            <p><a href="index.html">← মূল সাইটে ফিরে যান</a></p>
+            <p>© ২০২৬ সাহিত্য বাতায়ন — সর্বস্বত্ব সংরক্ষিত</p>
+            <p>📞 ০১৫৭৭৪৩৯২৫৭ | 📧 sahityabatayan@gmail.com</p>
+        </div>
+    </div>
 </body>
 </html>
